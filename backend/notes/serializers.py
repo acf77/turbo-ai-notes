@@ -3,13 +3,19 @@ from rest_framework import serializers
 from .models import Category, Note
 
 
-class CategorySerializer(serializers.ModelSerializer):
-    note_count = serializers.IntegerField(read_only=True)
-
+class CategoryBriefSerializer(serializers.ModelSerializer):
     class Meta:
         model = Category
-        fields = ("id", "name", "color", "note_count", "created_at")
-        read_only_fields = ("id", "name", "color", "note_count", "created_at")
+        fields = ("id", "name", "color", "created_at")
+        read_only_fields = fields
+
+
+class CategorySerializer(CategoryBriefSerializer):
+    note_count = serializers.IntegerField(read_only=True)
+
+    class Meta(CategoryBriefSerializer.Meta):
+        fields = (*CategoryBriefSerializer.Meta.fields, "note_count")
+        read_only_fields = fields
 
 
 class NoteSerializer(serializers.ModelSerializer):
@@ -17,7 +23,7 @@ class NoteSerializer(serializers.ModelSerializer):
         source="category",
         queryset=Category.objects.none(),
     )
-    category = CategorySerializer(read_only=True)
+    category = CategoryBriefSerializer(read_only=True)
 
     class Meta:
         model = Note
