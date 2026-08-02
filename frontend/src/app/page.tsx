@@ -1,3 +1,5 @@
+import { redirect } from "next/navigation";
+
 import { logoutAction } from "@/actions/auth";
 import { CategorySidebar } from "@/components/category-sidebar";
 import { NewNoteButton } from "@/components/new-note-button";
@@ -15,10 +17,14 @@ export default async function HomePage({ searchParams }: HomePageProps) {
   const validCategoryId =
     categoryId && Number.isFinite(categoryId) ? categoryId : null;
 
-  const [[categories], [notes]] = await Promise.all([
+  const [[categories, categoriesError], [notes, notesError]] = await Promise.all([
     listCategories(),
     listNotes(validCategoryId),
   ]);
+
+  if (categoriesError || notesError) {
+    redirect("/login");
+  }
 
   const safeCategories = categories ?? [];
   const safeNotes = notes ?? [];
