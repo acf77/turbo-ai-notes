@@ -1,0 +1,11 @@
+{
+  "name": "notes-api",
+  "private": true,
+  "description": "Trapiche detection shim — real runtime is Django via Dockerfile",
+  "dependencies": {
+    "express": "4.21.2"
+  },
+  "scripts": {
+    "build": "echo \"Build is handled by Dockerfile\""
+  }
+}
