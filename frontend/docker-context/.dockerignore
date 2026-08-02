@@ -1,0 +1,9 @@
+# Keep this directory tiny on purpose.
+# Apple Containers currently fails building under /Users when the context
+# contains a large node_modules tree — even if .dockerignore lists it.
+*
+!.dockerignore
+!Dockerfile
+!entrypoint.sh
+!package.json
+!package-lock.json

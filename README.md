@@ -29,11 +29,25 @@ Server Actions (mutations) + Server Components (reads)
 
 Local development uses Docker Compose. Production is intended as **two separate apps** (API + frontend) with their own env vars.
 
-## Quick start (Docker Compose)
+## Quick start (Docker Compose / Apple Containers)
 
 ```bash
 docker compose up --build
 ```
+
+### Apple Containers
+
+Apple’s `container` CLI can fail building under `/Users` when a large `node_modules` tree is present (even with `.dockerignore`). This repo builds the web image from a slim `frontend/docker-context/` folder to avoid that.
+
+```bash
+container system start
+brew install container-compose   # once
+
+./scripts/sync-web-docker-context.sh   # after package.json / lock changes
+container-compose up --build
+```
+
+If builds still fail with `unable to write data to the archive`, free disk space first (builds need more than a few hundred MB free), then retry.
 
 - Frontend: http://localhost:3000
 - API: http://localhost:8000/api/health/

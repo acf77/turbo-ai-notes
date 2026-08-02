@@ -21,9 +21,8 @@ services:
       start_period: 15s
 
   web:
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile.dev
+    # Slim context avoids Apple Containers tar bug with /Users/**/node_modules
+    build: ./frontend/docker-context
     volumes:
       - ./frontend:/app
       - web_node_modules:/app/node_modules
