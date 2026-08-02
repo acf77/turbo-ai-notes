@@ -10,8 +10,19 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 env = environ.Env(
     DEBUG=(bool, False),
-    ALLOWED_HOSTS=(list, ["localhost", "127.0.0.1"]),
+    ALLOWED_HOSTS=(
+        list,
+        [
+            "localhost",
+            "127.0.0.1",
+            "api",
+            ".ssr.trapiche.cloud",
+            ".trapiche.cloud",
+            ".trapiche.site",
+        ],
+    ),
     CORS_ALLOWED_ORIGINS=(list, ["http://localhost:3000"]),
+    CORS_ALLOW_ALL_ORIGINS=(bool, False),
     ACCESS_TOKEN_LIFETIME_MINUTES=(int, 60),
     REFRESH_TOKEN_LIFETIME_DAYS=(int, 7),
 )
@@ -69,7 +80,9 @@ WSGI_APPLICATION = "config.wsgi.application"
 
 def build_database_config() -> dict:
     """SQLite by default; switch via DATABASE_URL (+ optional DATABASE_TOKEN)."""
-    database_url = env("DATABASE_URL", default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}")
+    data_dir = Path(env("DATA_DIR", default=str(BASE_DIR / "data")))
+    data_dir.mkdir(parents=True, exist_ok=True)
+    database_url = env("DATABASE_URL", default=f"sqlite:///{data_dir / 'db.sqlite3'}")
     database_token = env("DATABASE_TOKEN", default="")
 
     if database_url.startswith("sqlite"):
@@ -143,7 +156,13 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 CORS_ALLOWED_ORIGINS = env("CORS_ALLOWED_ORIGINS")
+CORS_ALLOW_ALL_ORIGINS = env("CORS_ALLOW_ALL_ORIGINS")
 CORS_ALLOW_CREDENTIALS = True
+# Trapiche SSR frontends are unique subdomains; allow pattern when not listing each one.
+CORS_ALLOWED_ORIGIN_REGEXES = [
+    r"^https://[\w-]+\.ssr\.trapiche\.cloud$",
+    r"^https://[\w-]+\.trapiche\.site$",
+]
 
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": (
