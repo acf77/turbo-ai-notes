@@ -1,0 +1,10 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*.sqlite3
+data/
+.env
+.venv/
+staticfiles/
+.pytest_cache/
+*.egg-info/

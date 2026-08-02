@@ -1,0 +1,29 @@
+# Dependencies / envs
+node_modules/
+.venv/
+venv/
+.env
+.env.local
+**/.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+staticfiles/
+*.sqlite3
+backend/data/
+
+# Next.js
+frontend/.next/
+frontend/out/
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Docker
+api_data/
